@@ -17,8 +17,11 @@ h1 { font-size: 1.55rem; margin: 0 0 32px; color: #f3f4f6; font-weight: 700; let
 .ref-note { color: #9ca3af; font-size: .9rem; margin: 24px 0 4px; }
 a.btn { display: block; background: #0d0d0d; border: 1px solid #2d3748; color: #e5e7eb; text-decoration: none; padding: 15px 18px; border-radius: 6px; margin: 12px 0; font-weight: 600; font-size: 1rem; }
 a.btn:hover, a.btn:focus { background: #111827; border-color: #4b5563; }
-a.btn.offer { border-color: #d4af37; background: #141007; }
-a.btn.offer small { color: #d1d5db; line-height: 1.45; }
+.offer { border: 1px solid #374151; background: #0f0f0f; border-left: 3px solid #9ca3af; border-radius: 6px; margin: 12px 0; padding: 15px 18px; text-align: center; }
+.offer a { color: #e5e7eb; text-decoration: none; display: block; font-weight: 600; font-size: 1rem; }
+.offer small { display: block; font-weight: 400; color: #9ca3af; font-size: .85rem; margin-top: 4px; line-height: 1.45; }
+.copy-code { margin-top: 10px; padding: 7px 12px; border: 1px solid #4b5563; border-radius: 6px; background: #111827; color: #e5e7eb; font-family: ui-monospace, monospace; font-size: .9rem; cursor: pointer; }
+.copy-code:active { background: #1f2937; }
 a.btn small { display: block; font-weight: 400; color: #6b7280; font-size: .85rem; margin-top: 2px; }
 </style>
 </head>
@@ -40,8 +43,8 @@ a.btn small { display: block; font-weight: 400; color: #6b7280; font-size: .85re
 <a class="btn" href="https://www.instagram.com/linuslzd">Instagram<small>@linuslzd</small></a>
 <a class="btn" href="mailto:contact@linus.dpdns.org">Email<small>contact@linus.dpdns.org</small></a>
 <a class="btn" href="https://discord.com/users/linxs010">Discord<small>linxs010</small></a>
-<a class="btn offer" href="https://pr.tn/ref/WZDXEZFV">PROTON — $20 GRATIS<small>La oferta top de privacidad: 2 semanas de Plus gratis, sin tarjeta, y $20 de crédito para ti y para mí. Código: WZDXEZFV</small></a>
-<a class="btn offer" href="https://muse.ai/join">MUSE IA — 1.000 MILLONES DE TOKENS GRATIS<small>La oferta que no vuelve: canjea UJ039F en tus primeras 48h o se pierde. 1.000M para ti y 1.000M para mí. Código: UJ039F</small></a>
+<div class="offer"><a href="https://pr.tn/ref/WZDXEZFV">PROTON — $20 GRATIS<small>2 semanas de Plus gratis, sin tarjeta, y $20 de crédito para ti y para mí.</small></a><button type="button" class="copy-code" data-code="WZDXEZFV">WZDXEZFV · Copiar</button></div>
+<div class="offer"><a href="https://muse.ai/join">MUSE IA — 1.000 MILLONES DE TOKENS GRATIS<small>Canjea el código en tus primeras 48h o se pierde. 1.000M para ti y 1.000M para mí.</small></a><button type="button" class="copy-code" data-code="UJ039F">UJ039F · Copiar</button></div>
 </main>
 <script>
 const canvas = document.getElementById('matrix');
@@ -65,6 +68,23 @@ function draw() {
   }
 }
 setInterval(draw, 90);
+</script>
+<script>
+document.querySelectorAll('.copy-code').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var code = btn.getAttribute('data-code');
+    var done = function() { var old = btn.textContent; btn.textContent = 'Copiado ✓'; setTimeout(function(){ btn.textContent = old; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e) {}
+      document.body.removeChild(ta);
+    }
+  });
+});
 </script>
 </body>
 </html>
