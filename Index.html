@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linus — Enlaces</title>
+<meta name="description" content="Enlaces de Linus">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #050505; color: #d1d5db; min-height: 100vh; overflow-x: hidden; }
+#matrix { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: .18; }
+.wrap { position: relative; z-index: 1; width: 100%; max-width: 480px; margin: 0 auto; padding: 56px 20px 32px; text-align: center; }
+.mask { width: 88px; height: 88px; margin: 0 auto 20px; color: #9ca3af; }
+.mask svg { width: 100%; height: 100%; }
+h1 { font-size: 1.55rem; margin: 0 0 32px; color: #f3f4f6; font-weight: 700; letter-spacing: .5px; }
+a.btn { display: block; background: #0d0d0d; border: 1px solid #2d3748; color: #e5e7eb; text-decoration: none; padding: 15px 18px; border-radius: 6px; margin: 12px 0; font-weight: 600; font-size: 1rem; }
+a.btn:hover, a.btn:focus { background: #111827; border-color: #4b5563; }
+a.btn small { display: block; font-weight: 400; color: #6b7280; font-size: .85rem; margin-top: 2px; }
+</style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<main class="wrap">
+<div class="mask" aria-hidden="true">
+<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M50 12 C28 12 16 30 16 52 C16 72 30 88 50 88 C70 88 84 72 84 52 C84 30 72 12 50 12 Z"/>
+<path d="M32 48 C36 44 42 44 45 48"/>
+<path d="M55 48 C58 44 64 44 68 48"/>
+<path d="M38 66 C44 72 56 72 62 66"/>
+<path d="M50 52 L50 62"/>
+<path d="M22 34 C26 24 36 16 50 14"/>
+<path d="M78 34 C74 24 64 16 50 14"/>
+</svg>
+</div>
+<h1>Linus</h1>
+<a class="btn" href="https://www.instagram.com/linuslzd">Instagram<small>@linuslzd</small></a>
+<a class="btn" href="mailto:contact@linus.dpdns.org">Email<small>contact@linus.dpdns.org</small></a>
+<a class="btn" href="https://github.com/linuslz">GitHub<small>@linuslz</small></a>
+<a class="btn" href="https://discord.com/users/linxs010">Discord<small>linxs010</small></a>
+<a class="btn" href="https://linuslozada.is-a.dev">Mi web<small>linuslozada.is-a.dev</small></a>
+</main>
+<script>
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+const chars = '01';
+const fontSize = 16;
+let columns = Math.floor(canvas.width / fontSize);
+let drops = Array(columns).fill(0);
+function draw() {
+  ctx.fillStyle = 'rgba(5, 5, 5, 0.12)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#2e7d4f';
+  ctx.font = fontSize + 'px monospace';
+  for (let i = 0; i < drops.length; i++) {
+    const text = chars[Math.floor(Math.random() * chars.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.98) drops[i] = 0;
+    drops[i]++;
+  }
+}
+setInterval(draw, 90);
+</script>
+</body>
+</html>
