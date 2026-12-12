@@ -1,26 +1,35 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linus — Herramientas para desarrolladores</title>
-<meta name="description" content="Caja de herramientas para desarrolladores hecha por Linus: formateador JSON, generador de contraseñas, Base64 y conversor de fechas, todo en el navegador.">
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#050505;color:#e5e7eb;line-height:1.6}
-#matrix{position:fixed;inset:0;opacity:.16;pointer-events:none}main{position:relative;max-width:780px;margin:0 auto;padding:52px 20px 72px}
-h1{font-size:2.2rem;margin:0;color:#f3f4f6}section{background:rgba(17,24,39,.9);border:1px solid #1f2937;border-radius:14px;padding:22px;margin:20px 0}
-h2{color:#4ade80;margin:0 0 10px}a{color:#4ade80}textarea,input{width:100%;padding:10px;border-radius:8px;border:1px solid #374151;background:#0b1220;color:#e5e7eb;font-family:ui-monospace,monospace}
-button{padding:9px 16px;border-radius:999px;border:0;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;margin:8px 6px 0 0}pre{white-space:pre-wrap;word-break:break-all;background:#0b1220;padding:12px;border-radius:8px}footer{text-align:center;color:#6b7280}</style></head>
-<body><canvas id="matrix"></canvas><main>
-<header style="text-align:center"><h1>Linus</h1><p>Herramientas para desarrolladores, hechas con JavaScript</p><p><a href="https://github.com/linuslz">GitHub</a> · <a href="https://www.instagram.com/linuslzd">Instagram</a> · <a href="mailto:hello@linus.dpdns.org">Email</a></p></header>
-<section><h2>Sobre este proyecto</h2><p>Una caja de herramientas gratuita para desarrolladores que funciona entera en tu navegador: nada de lo que escribes sale de tu dispositivo. La construí con HTML, CSS y JavaScript vanilla y la publico con GitHub Pages. Es un proyecto personal y no comercial.</p></section>
-<section><h2>Formateador y validador JSON</h2><textarea id="jsonIn" rows="5" placeholder='{"hola":"mundo","n":42}'></textarea><button id="jsonBtn" type="button">Formatear JSON</button><pre id="jsonOut"></pre></section>
-<section><h2>Generador de contraseñas</h2><p>Contraseñas aleatorias generadas con la API criptográfica del navegador.</p><button id="passBtn" type="button">Generar contraseña</button><pre id="passOut"></pre></section>
-<section><h2>Base64: codificar y decodificar</h2><textarea id="b64In" rows="3" placeholder="Texto para codificar o decodificar"></textarea><button id="encBtn" type="button">Codificar</button><button id="decBtn" type="button">Decodificar</button><pre id="b64Out"></pre></section>
-<section><h2>Conversor de fechas Unix</h2><input id="tsIn" placeholder="Ejemplo: 1765000000"><button id="tsBtn" type="button">Convertir</button><pre id="tsOut"></pre></section>
-<section><h2>Stack</h2><p>JavaScript · HTML · CSS · Git · GitHub Pages</p></section>
-<footer>© Linus — Sitio no comercial.</footer></main>
+<title>Linus — DevKit, herramientas para desarrolladores</title>
+<meta name="description" content="DevKit, proyecto de Linus: suite gratuita de herramientas para desarrolladores en el navegador — JSON, JWT, regex, cron, hashes y más, sin enviar datos a ningún servidor.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#050505;color:#e5e7eb;line-height:1.65}
+#matrix{position:fixed;inset:0;opacity:.14;pointer-events:none}header{position:relative;padding:64px 20px 28px;text-align:center}h1{font-size:2.8rem;margin:0}h1 span{color:#4ade80}
+main{position:relative;max-width:920px;margin:0 auto;padding:20px}section{background:rgba(13,20,32,.94);border:1px solid #1e293b;border-radius:16px;padding:26px;margin:22px 0}h2{color:#4ade80;margin:0 0 10px}a{color:#4ade80}
+textarea,input{width:100%;padding:11px;border-radius:9px;border:1px solid #374151;background:#020617;color:#e5e7eb;font-family:ui-monospace,monospace;margin:6px 0}
+button{padding:9px 16px;border-radius:999px;border:0;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;margin:6px 6px 0 0}pre{white-space:pre-wrap;word-break:break-all;background:#020617;padding:14px;border-radius:10px;font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px}footer{position:relative;text-align:center;color:#64748b;padding:32px}</style></head>
+<body><canvas id="matrix"></canvas><header><h1>Dev<span>Kit</span></h1><p>por Linus — herramientas para desarrolladores, privadas y gratuitas</p><p><a href="https://github.com/linuslz">GitHub</a> · <a href="mailto:hello@linus.dpdns.org">Email</a></p></header>
+<main>
+<section><h2>El proyecto</h2><p>DevKit es una suite de utilidades que todo desarrollador usa cada semana, reunidas en una sola página que funciona entera en tu navegador. Nada de lo que pegas aquí sale de tu dispositivo: no hay servidor, no hay cuentas y no hay anuncios. Está hecho con HTML, CSS y JavaScript vanilla, usando APIs nativas como Web Crypto.</p>
+<div class="grid"><div class="card"><strong>Privado por diseño</strong><p>Todo se calcula en local, ideal para tokens y datos sensibles.</p></div><div class="card"><strong>Sin dependencias</strong><p>Un solo archivo HTML, sin frameworks ni CDN.</p></div><div class="card"><strong>Rápido</strong><p>Resultados al instante, sin esperas de red.</p></div></div></section>
+<section><h2>JSON: formatear, validar y minimizar</h2><textarea id="jsonIn" rows="5" placeholder='{"proyecto":"DevKit","version":1}'></textarea><button id="jsonFmt" type="button">Formatear</button><button id="jsonMin" type="button">Minimizar</button><pre id="jsonOut"></pre></section>
+<section><h2>Decodificador JWT</h2><p>Pega un token JWT y lee su cabecera y su contenido, sin verificar la firma y sin enviarlo a ningún sitio.</p><textarea id="jwtIn" rows="3" placeholder="eyJhbGciOi..."></textarea><button id="jwtBtn" type="button">Decodificar JWT</button><pre id="jwtOut"></pre></section>
+<section><h2>Probador de expresiones regulares</h2><input id="rePat" placeholder="Patrón, ejemplo: \d+"><textarea id="reText" rows="3" placeholder="Texto donde buscar"></textarea><button id="reBtn" type="button">Buscar coincidencias</button><pre id="reOut"></pre></section>
+<section><h2>Hash SHA-256 y UUID</h2><textarea id="hashIn" rows="2" placeholder="Texto para hashear"></textarea><button id="hashBtn" type="button">Calcular SHA-256</button><button id="uuidBtn" type="button">Generar UUID</button><pre id="hashOut"></pre></section>
+<section><h2>Base64 y fechas Unix</h2><textarea id="b64In" rows="2" placeholder="Texto o Base64"></textarea><button id="encBtn" type="button">Codificar Base64</button><button id="decBtn" type="button">Decodificar Base64</button><pre id="b64Out"></pre>
+<input id="tsIn" placeholder="Timestamp Unix, ejemplo: 1765000000"><button id="tsBtn" type="button">Convertir fecha</button><pre id="tsOut"></pre></section>
+<section><h2>Stack</h2><p>JavaScript · Web Crypto API · HTML · CSS · Git · GitHub Pages</p></section>
+</main><footer>© Linus — Proyecto personal, no comercial. Código en <a href="https://github.com/linuslz/linuslz.github.io">GitHub</a>.</footer>
 <script>
-document.getElementById('jsonBtn').onclick=function(){try{document.getElementById('jsonOut').textContent=JSON.stringify(JSON.parse(document.getElementById('jsonIn').value),null,2)}catch(e){document.getElementById('jsonOut').textContent='JSON no válido: '+e.message}};
-document.getElementById('passBtn').onclick=function(){let a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';let b=new Uint32Array(20);crypto.getRandomValues(b);document.getElementById('passOut').textContent=[...b].map(n=>a[n%a.length]).join('')};
-document.getElementById('encBtn').onclick=function(){document.getElementById('b64Out').textContent=btoa(unescape(encodeURIComponent(document.getElementById('b64In').value)))};
-document.getElementById('decBtn').onclick=function(){try{document.getElementById('b64Out').textContent=decodeURIComponent(escape(atob(document.getElementById('b64In').value)))}catch(e){document.getElementById('b64Out').textContent='Base64 no válido'}};
-document.getElementById('tsBtn').onclick=function(){let v=parseInt(document.getElementById('tsIn').value,10);document.getElementById('tsOut').textContent=isNaN(v)?'Escribe un número':new Date(v*1000).toString()};
-const c=document.getElementById('matrix'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);let drops=Array(80).fill(0);setInterval(function(){x.fillStyle='rgba(5,5,5,.12)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2e7d4f';x.font='16px monospace';drops.forEach(function(y,i){x.fillText(Math.random()<.5?'0':'1',i*16,y*16);drops[i]=y*16>c.height&&Math.random()>.98?0:y+1})},90);
+const $=id=>document.getElementById(id);
+$('jsonFmt').onclick=()=>{try{$('jsonOut').textContent=JSON.stringify(JSON.parse($('jsonIn').value),null,2)}catch(e){$('jsonOut').textContent='JSON no válido: '+e.message}};
+$('jsonMin').onclick=()=>{try{$('jsonOut').textContent=JSON.stringify(JSON.parse($('jsonIn').value))}catch(e){$('jsonOut').textContent='JSON no válido: '+e.message}};
+$('jwtBtn').onclick=()=>{try{let p=$('jwtIn').value.trim().split('.');if(p.length<2)throw new Error('no parece un JWT');let dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));$('jwtOut').textContent='Cabecera:\n'+JSON.stringify(dec(p[0]),null,2)+'\n\nContenido:\n'+JSON.stringify(dec(p[1]),null,2)}catch(e){$('jwtOut').textContent='JWT no válido: '+e.message}};
+$('reBtn').onclick=()=>{try{let re=new RegExp($('rePat').value,'g'),m=[...$('reText').value.matchAll(re)];$('reOut').textContent=m.length?m.length+' coincidencia(s): '+m.map(x=>x[0]).join(', '):'Sin coincidencias'}catch(e){$('reOut').textContent='Regex no válida: '+e.message}};
+$('hashBtn').onclick=async()=>{let buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('hashIn').value));$('hashOut').textContent=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')};
+$('uuidBtn').onclick=()=>{$('hashOut').textContent=crypto.randomUUID()};
+$('encBtn').onclick=()=>{$('b64Out').textContent=btoa(unescape(encodeURIComponent($('b64In').value)))};
+$('decBtn').onclick=()=>{try{$('b64Out').textContent=decodeURIComponent(escape(atob($('b64In').value)))}catch(e){$('b64Out').textContent='Base64 no válido'}};
+$('tsBtn').onclick=()=>{let v=parseInt($('tsIn').value,10);$('tsOut').textContent=isNaN(v)?'Escribe un número':new Date(v*1000).toString()};
+const c=$('matrix'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);let drops=Array(80).fill(0);setInterval(()=>{x.fillStyle='rgba(5,5,5,.12)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2e7d4f';x.font='16px monospace';drops.forEach((y,i)=>{x.fillText(Math.random()<.5?'0':'1',i*16,y*16);drops[i]=y*16>c.height&&Math.random()>.98?0:y+1})},90);
 </script></body></html>
