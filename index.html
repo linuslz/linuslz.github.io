@@ -18,6 +18,12 @@ button{padding:9px 16px;border-radius:999px;border:0;background:#22c55e;color:#0
 <section><h2>Hash SHA-256 y UUID</h2><textarea id="hashIn" rows="2" placeholder="Texto para hashear"></textarea><button id="hashBtn" type="button">Calcular SHA-256</button><button id="uuidBtn" type="button">Generar UUID</button><pre id="hashOut"></pre></section>
 <section><h2>Base64 y fechas Unix</h2><textarea id="b64In" rows="2" placeholder="Texto o Base64"></textarea><button id="encBtn" type="button">Codificar Base64</button><button id="decBtn" type="button">Decodificar Base64</button><pre id="b64Out"></pre>
 <input id="tsIn" placeholder="Timestamp Unix, ejemplo: 1765000000"><button id="tsBtn" type="button">Convertir fecha</button><pre id="tsOut"></pre></section>
+
+<section><h2>Explicador de cron</h2><p>Traduce una expresión cron de 5 campos a lenguaje humano.</p><input id="cronIn" placeholder="Ejemplo: 0 9 * * 1-5"><button id="cronBtn" type="button">Explicar cron</button><pre id="cronOut"></pre></section>
+<section><h2>Comparador de textos (diff)</h2><textarea id="diffA" rows="4" placeholder="Texto A"></textarea><textarea id="diffB" rows="4" placeholder="Texto B"></textarea><button id="diffBtn" type="button">Comparar línea a línea</button><pre id="diffOut"></pre></section>
+<section><h2>Vista previa Markdown</h2><textarea id="mdIn" rows="5" placeholder="# Título\nTexto con **negrita** y `código`"></textarea><button id="mdBtn" type="button">Renderizar</button><div id="mdOut" style="background:#020617;padding:16px;border-radius:10px"></div></section>
+<section><h2>URL: codificar y analizar parámetros</h2><textarea id="urlIn" rows="2" placeholder="https://ejemplo.com/buscar?q=hola mundo&amp;pagina=2"></textarea><button id="urlEnc" type="button">Codificar</button><button id="urlParse" type="button">Analizar parámetros</button><pre id="urlOut"></pre></section>
+<section><h2>Arquitectura y privacidad</h2><ul><li>Un solo archivo, sin dependencias ni peticiones de red: funciona incluso sin conexión una vez cargado.</li><li>Los tokens JWT se decodifican en local y nunca se envían a un servidor, que es justo lo que no debes hacer en webs desconocidas.</li><li>Próximo: formateador SQL, conversor YAML ↔ JSON y modo sin conexión instalable (PWA).</li></ul></section>
 <section><h2>Stack</h2><p>JavaScript · Web Crypto API · HTML · CSS · Git · GitHub Pages</p></section>
 </main><footer>© Linus — Proyecto personal, no comercial. Código en <a href="https://github.com/linuslz/linuslz.github.io">GitHub</a>.</footer>
 <script>
@@ -32,4 +38,13 @@ $('encBtn').onclick=()=>{$('b64Out').textContent=btoa(unescape(encodeURIComponen
 $('decBtn').onclick=()=>{try{$('b64Out').textContent=decodeURIComponent(escape(atob($('b64In').value)))}catch(e){$('b64Out').textContent='Base64 no válido'}};
 $('tsBtn').onclick=()=>{let v=parseInt($('tsIn').value,10);$('tsOut').textContent=isNaN(v)?'Escribe un número':new Date(v*1000).toString()};
 const c=$('matrix'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);let drops=Array(80).fill(0);setInterval(()=>{x.fillStyle='rgba(5,5,5,.12)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2e7d4f';x.font='16px monospace';drops.forEach((y,i)=>{x.fillText(Math.random()<.5?'0':'1',i*16,y*16);drops[i]=y*16>c.height&&Math.random()>.98?0:y+1})},90);
+
+$('cronBtn').onclick=()=>{let p=$('cronIn').value.trim().split(/\s+/);if(p.length!==5){$('cronOut').textContent='Escribe 5 campos: minuto hora día mes día-semana';return}
+let f=(v,n)=>v==='*'?'cada '+n:v.includes('/')?'cada '+v.split('/')[1]+' '+n+'s':v.includes('-')?n+'s '+v.replace('-',' a '):n+' '+v;
+$('cronOut').textContent='Se ejecuta: '+f(p[0],'minuto')+', '+f(p[1],'hora')+', '+f(p[2],'día del mes')+', '+f(p[3],'mes')+', '+f(p[4],'día de la semana')+'.'};
+$('diffBtn').onclick=()=>{let a=$('diffA').value.split('\n'),b=$('diffB').value.split('\n'),out=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i]===b[i])out.push('  '+(a[i]||''));else{if(a[i]!==undefined)out.push('- '+a[i]);if(b[i]!==undefined)out.push('+ '+b[i])}}$('diffOut').textContent=out.join('\n')||'Sin diferencias'};
+$('mdBtn').onclick=()=>{let esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');let html=esc($('mdIn').value).replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/^- (.*)$/gm,'<li>$1</li>').replace(/\n/g,'<br>');$('mdOut').innerHTML=html};
+$('urlEnc').onclick=()=>{$('urlOut').textContent=encodeURIComponent($('urlIn').value)};
+$('urlParse').onclick=()=>{try{let u=new URL($('urlIn').value);let o={protocolo:u.protocol,host:u.host,ruta:u.pathname,parametros:Object.fromEntries(u.searchParams)};$('urlOut').textContent=JSON.stringify(o,null,2)}catch(e){$('urlOut').textContent='URL no válida'}};
+
 </script></body></html>
