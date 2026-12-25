@@ -2,152 +2,301 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linus Quant AI — Bot de análisis de mercado</title>
-<meta name="description" content="Linus Quant AI es un bot experimental de Telegram que vigila Nasdaq, S&P 500, oro, BTC y ETH y avisa solo cuando hay algo relevante. Acceso privado.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Proyectos de IA y agentes · linuslz.is-a.bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#050505;color:#e5e7eb;line-height:1.65}
-header{padding:56px 20px 10px;text-align:center}
-.badge{display:inline-block;border:1px solid #1f2937;border-radius:999px;padding:5px 12px;color:#9ca3af;font-size:.82rem}
-h1{font-size:2.7rem;line-height:1.1;margin:18px 0 10px}
-h1 span{color:#4ade80}
-.lead{max-width:720px;margin:0 auto;color:#cbd5e1;font-size:1.05rem}
-main{max-width:960px;margin:0 auto;padding:20px}
-section{background:rgba(13,20,32,.94);border:1px solid #1e293b;border-radius:16px;padding:26px;margin:22px 0}
-h2{color:#4ade80;margin:0 0 10px;font-size:1.35rem}
-a{color:#4ade80}
-.chart{background:#000;border:1px solid #1e293b;border-radius:12px;padding:14px}
-.chart-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#e5e7eb;font-size:.9rem;margin-bottom:8px}
-.chart-head b{color:#4ade80}
-.caption{color:#94a3b8;font-size:.88rem;margin:10px 2px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px}
-.card strong{display:block;margin-bottom:4px}
-.card span{color:#94a3b8;font-size:.92rem}
-.actions{text-align:center;padding:8px 0 4px}
-.btn{display:inline-block;background:#22c55e;color:#052e16;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;margin:6px}
-.btn.secondary{background:transparent;color:#4ade80;border:1px solid #14532d}
-.note{color:#94a3b8;font-size:.9rem}
-footer{text-align:center;color:#64748b;padding:28px 20px 40px;font-size:.9rem}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;background:#17181c;color:#f2f2f0;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* ---------- Barra de la demo ---------- */
+.demo-bar{position:sticky;top:0;z-index:50;background:rgba(20,21,25,.97);border-bottom:1px solid #33353d;padding:12px 16px 10px}
+.demo-bar-in{max-width:1180px;margin:0 auto}
+.demo-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-bottom:10px}
+.demo-top strong{font-size:15px}
+.demo-top span{font-size:12.5px;color:#a7aab3;text-align:right}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tab{min-width:0;min-height:54px;border:1px solid #3a3d47;background:#22242b;color:#c9ccd4;border-radius:12px;padding:8px 10px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.tab b{font-size:14px;color:#fff}
+.tab small{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#9aa0ad;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab[aria-selected="true"]{background:#f2f2f0;border-color:#f2f2f0}
+.tab[aria-selected="true"] b{color:#17181c}
+.tab[aria-selected="true"] small{color:#5a5e68}
+.browser-bar{max-width:1180px;margin:14px auto 0;padding:0 16px}
+.browser-in{display:flex;align-items:center;gap:10px;background:#22242b;border:1px solid #33353d;border-bottom:0;border-radius:14px 14px 0 0;padding:10px 14px}
+.dots{display:flex;gap:6px;flex:none}
+.dots i{width:10px;height:10px;border-radius:50%;background:#4a4d58;display:block}
+.url{flex:1;min-width:0;background:#17181c;border-radius:8px;padding:7px 12px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#d7dae1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url em{font-style:normal;color:#7ee2a8}
+.frame{max-width:1180px;margin:0 auto;padding:0 16px}
+.site{border:1px solid #33353d;border-radius:0 0 14px 14px;overflow:hidden}
+.approval{max-width:1180px;margin:0 auto;padding:26px 16px 44px}
+.approval h2{font-size:18px;margin:0 0 6px}
+.approval p{color:#a7aab3;font-size:14px;line-height:1.55;margin:0 0 16px;max-width:680px}
+.approval ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.approval li{display:flex;gap:12px;align-items:baseline;background:#22242b;border:1px solid #33353d;border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.55;color:#c9ccd4}
+.approval li b{color:#fff;flex:none}
+.approval code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#9aa0ad}
+@media(max-width:640px){
+  .demo-top span{display:none}
+  .tab{min-height:50px;padding:7px 8px}
+  .tab b{font-size:12.5px}
+  .tab small{font-size:9.5px;white-space:normal;word-break:break-all;line-height:1.25}
+  .frame,.browser-bar{padding:0 8px}
+  .approval li{flex-direction:column;gap:2px}
+}
+
+/* ---------- Piezas comunes de proyecto ---------- */
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid currentColor;opacity:.92}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.estado{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px}
+.stack{font-family:"IBM Plex Mono",monospace;font-size:11.5px;opacity:.75}
+.detail-btn{min-height:42px;border-radius:10px;padding:0 16px;font-weight:600;font-size:13.5px;background:transparent}
+.detail{margin-top:14px;padding-top:14px;font-size:14px;line-height:1.65}
+.detail ul{margin:0;padding-left:18px}
+.detail p{margin:10px 0 0}
+.viz{border-radius:12px;min-height:118px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
+.viz .bar{height:9px;border-radius:99px}
+.viz .row{display:flex;gap:8px;align-items:center}
+.viz .cell{flex:1;height:34px;border-radius:8px}
+.viz code{font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.viz .bubble{max-width:82%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.4}
+.viz .bubble.right{align-self:flex-end}
+
+/* ================= 1 · linuslz.is-a.dev ================= */
+.dev{background:#0a0e14;color:#dbe4f0}
+.dev .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+.dv-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #1b2432}
+.dv-logo{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:17px;color:#fff;text-decoration:none}
+.dv-logo span{color:#3ddc97}
+.dv-nav nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dv-nav nav a{color:#8b98ab;text-decoration:none;font-size:13.5px;padding:9px 10px;border-radius:8px}
+.dv-nav nav a:hover{color:#fff;background:#121a26}
+.dv-hero{padding:56px 0 30px}
+.dv-domain{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#3ddc97;margin:0 0 16px}
+.dv-hero h1{font-size:clamp(33px,6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;color:#fff;max-width:680px}
+.dv-hero h1 span{color:#3ddc97}
+.dv-hero p{color:#8b98ab;font-size:16.5px;line-height:1.65;max-width:600px;margin:0}
+.dv-count{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#5c6b82;margin:34px 0 14px}
+.dv-list{display:grid;gap:14px;padding-bottom:14px}
+.dv-card{display:grid;grid-template-columns:270px 1fr;gap:22px;background:#0f1622;border:1px solid #1b2432;border-radius:16px;padding:22px}
+.dv-card .viz{background:#0a0e14;border:1px solid #1b2432;color:#b9f4d8}
+.dv-card .viz .bar{background:#22304a}.dv-card .viz .bar.hot{background:#3ddc97}
+.dv-card .viz .cell{background:#16202f;border:1px solid #22304a}
+.dv-num{font-family:"IBM Plex Mono",monospace;color:#3ddc97;font-size:12.5px;margin:0 0 8px}
+.dv-card h2{margin:0 0 10px;font-size:23px;color:#fff;letter-spacing:-.01em}
+.dv-card .desc{color:#8b98ab;font-size:15px;line-height:1.65;margin:0 0 14px}
+.dv-card .tag{color:#3ddc97;border-color:#1f4d3a}
+.dv-card .estado{background:#0e2a1e;color:#3ddc97}
+.dv-card .detail-btn{border:1px solid #2c3d59;color:#dbe4f0;margin-top:16px}
+.dv-card .detail{border-top:1px solid #1b2432;color:#aebacd}
+.dv-foot{border-top:1px solid #1b2432;padding:24px 0 34px;margin-top:36px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#5c6b82;font-size:13px}
+.dv-foot code{font-family:"IBM Plex Mono",monospace}
+@media(max-width:760px){.dv-card{grid-template-columns:1fr}.dv-nav nav{display:none}}
+
+/* ================= 2 · linuslozada.is-a.bot ================= */
+.studio{background:#fbfbf9;color:#1c2430;font-family:"Libre Franklin",system-ui,sans-serif}
+.studio .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+.st-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid #e7e4dc}
+.st-logo{font-weight:700;font-size:16px;text-decoration:none}
+.st-logo span{color:#6d4bd8}
+.st-nav nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.st-nav nav a{color:#5b6572;text-decoration:none;font-size:13.5px;font-weight:500;padding:9px 10px;border-radius:8px}
+.st-nav nav a:hover{color:#1c2430;background:#f1f0ec}
+.st-hero{padding:54px 0 34px}
+.st-domain{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#6d4bd8;margin:0 0 16px}
+.st-hero h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(36px,6.6vw,60px);line-height:1.06;letter-spacing:-.015em;margin:0 0 18px;max-width:720px}
+.st-hero h1 em{font-style:italic;color:#6d4bd8}
+.st-hero p{font-size:17px;line-height:1.65;color:#454f5c;max-width:600px;margin:0}
+.st-count{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#8a919c;margin:36px 0 16px}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;padding-bottom:8px}
+.st-card{background:#fff;border:1px solid #e7e4dc;border-radius:18px;padding:20px}
+.st-card:nth-child(2){margin-top:34px}
+.st-card:nth-child(3){margin-top:68px}
+.st-card .viz{margin-bottom:18px}
+.st-card.c1 .viz{background:#efeaff;color:#3d2a7a}
+.st-card.c2 .viz{background:#e7f6ee;color:#14532d}
+.st-card.c3 .viz{background:#fff3e0;color:#7a4413}
+.st-card .viz .bar{background:rgba(28,36,48,.16)}.st-card .viz .bar.hot{background:#6d4bd8}
+.st-card.c2 .viz .bubble{background:#fff;border:1px solid #cfe8d8}
+.st-card.c2 .viz .bubble.right{background:#1faa59;color:#fff;border-color:#1faa59}
+.st-card .viz .cell{background:rgba(255,255,255,.75);border:1px solid rgba(28,36,48,.12)}
+.st-num{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:19px;color:#6d4bd8;margin:0 0 6px}
+.st-card h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+.st-card .desc{color:#454f5c;font-size:14.5px;line-height:1.65;margin:0 0 14px}
+.st-card .tag{color:#5b3fc4;border-color:#d9cffb}
+.st-card .estado{background:#efeaff;color:#5b3fc4}
+.st-card .detail-btn{border:1px solid #cfccc2;color:#1c2430;margin-top:16px}
+.st-card .detail{border-top:1px solid #e7e4dc;color:#454f5c}
+.st-foot{border-top:1px solid #e7e4dc;padding:24px 0 34px;margin-top:44px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#8a919c;font-size:13px}
+.st-foot code{font-family:"IBM Plex Mono",monospace}
+@media(max-width:860px){.st-grid{grid-template-columns:1fr}.st-card:nth-child(2),.st-card:nth-child(3){margin-top:0}.st-nav nav{display:none}}
+
+/* ================= 3 · linuslz.is-a.bot ================= */
+.agents{background:#101014;color:#e8e6e1;font-family:"Archivo",system-ui,sans-serif}
+.agents .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+.ag-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #23232b}
+.ag-logo{font-weight:800;font-size:16px;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.ag-logo span{color:#f0b429}
+.ag-nav nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.ag-nav nav a{color:#a9a6b0;text-decoration:none;font-size:13.5px;padding:9px 10px;border-radius:8px}
+.ag-nav nav a:hover{color:#fff;background:#1a1a21}
+.ag-hero{padding:56px 0 30px}
+.ag-domain{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#f0b429;margin:0 0 16px}
+.ag-hero h1{font-size:clamp(33px,6.4vw,58px);line-height:1.04;letter-spacing:-.025em;margin:0 0 18px;color:#fff;max-width:700px;font-weight:800}
+.ag-hero h1 span{color:#f0b429}
+.ag-hero p{color:#a9a6b0;font-size:16.5px;line-height:1.65;max-width:600px;margin:0}
+.ag-count{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#8f8c94;margin:36px 0 14px}
+.ag-list{display:grid;gap:14px}
+.ag-card{display:grid;grid-template-columns:1fr 300px;gap:24px;background:#14141a;border:1px solid #23232b;border-radius:16px;padding:24px}
+.ag-card .viz{background:#0d0d11;border:1px solid #23232b;color:#f5d98a;align-self:start}
+.ag-card .viz .bar{background:#2c2c37}.ag-card .viz .bar.hot{background:#f0b429}
+.ag-card .viz .cell{background:#1a1a21;border:1px solid #2c2c37}
+.ag-num{font-family:"IBM Plex Mono",monospace;color:#f0b429;font-size:12.5px;margin:0 0 8px}
+.ag-card h2{margin:0 0 10px;font-size:24px;color:#fff;letter-spacing:-.015em}
+.ag-card .desc{color:#a9a6b0;font-size:15px;line-height:1.65;margin:0 0 14px}
+.ag-card .tag{color:#f0b429;border-color:#4a3a12}
+.ag-card .estado{background:#1d1808;color:#f0b429}
+.ag-card .detail-btn{border:1px solid #2c2c37;color:#e8e6e1;margin-top:16px}
+.ag-card .detail{border-top:1px solid #23232b;color:#bdbab2}
+.ag-warn{border:1px solid #4a3a12;background:#1a1608;border-radius:16px;padding:20px 22px;margin:26px 0 0}
+.ag-warn h3{margin:0 0 7px;color:#f0b429;font-size:15px}
+.ag-warn p{margin:0;color:#cfc9b8;font-size:14px;line-height:1.65}
+.ag-foot{border-top:1px solid #23232b;padding:24px 0 34px;margin-top:40px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#6e6b76;font-size:13px}
+.ag-foot code{font-family:"IBM Plex Mono",monospace}
+@media(max-width:760px){.ag-card{grid-template-columns:1fr}.ag-nav nav{display:none}}
 </style>
 </head>
 <body>
-<header>
-  <span class="badge">Acceso privado · Experimental</span>
-  <h1>Linus <span>Quant AI</span></h1>
-  <p class="lead">Bot de Telegram de análisis de mercado. Vigila Nasdaq, S&amp;P 500, oro, BTC y ETH, construye escenarios condicionales y avisa solo cuando hay algo relevante.</p>
-  <div class="actions">
-    <a class="btn" href="mailto:hello@linus.dpdns.org?subject=Solicitud%20de%20acceso%20a%20Linus%20Quant%20AI">Solicitar acceso</a>
-    <a class="btn secondary" href="https://linuslz.github.io/">Ver DevKit</a>
+<section class="site agents" id="site-agents" >
+  <div class="wrap">
+    <div class="ag-nav">
+      <a class="ag-logo" href="#" onclick="return false">proyectos<span>·ia</span></a>
+      <nav><a href="#ag-proyectos">Proyectos</a><a href="#ag-proyectos">Agentes</a><a href="#ag-proyectos">Modelos locales</a><a href="#ag-proyectos">Prompts</a></nav>
+    </div>
+
+    <div class="ag-hero">
+      <p class="ag-domain">linuslz.is-a.bot</p>
+      <h1>Agentes e IA experimental, <span>con límites claros.</span></h1>
+      <p>Tres proyectos de inteligencia artificial aplicada: análisis de mercado en papel, un agente que corre en local y asistentes web guiados por prompts estructurados. Investigación y prototipos, sin humo.</p>
+    </div>
+
+    <p class="ag-count" id="ag-proyectos">— TRES PROYECTOS</p>
+    <div class="ag-list">
+
+      <article class="ag-card">
+        <div>
+          <p class="ag-num">01</p>
+          <h2>Linus Quant AI</h2>
+          <p class="desc">Proyecto experimental de análisis de mercado: marca liquidez, espera el barrido y el desplazamiento, y define zona de retesteo e invalidación. Cada escenario queda registrado en papel para poder auditarlo después.</p>
+          <div class="tags"><span class="tag">IA</span><span class="tag">Datos de mercado</span><span class="tag">Bot de Telegram</span></div>
+          <div class="meta" style="margin-top:14px"><span class="estado">Experimental · paper trading</span><span class="stack">Python · Pine Script · MT5 · Telegram</span></div>
+          <button class="detail-btn" aria-expanded="false">Detalle técnico</button>
+          <div class="detail" hidden>
+            <ul>
+              <li>Panel corto de mercados: Nasdaq 100, S&amp;P 500, Dow, oro, EUR/USD, GBP/USD, BTC y ETH.</li>
+              <li>Veredicto explícito por escenario: compra, venta, rango o no tocar.</li>
+              <li>Integridad de datos: si la cotización no es real y reciente, la señal se suspende.</li>
+            </ul>
+            <p><strong>Límite honesto:</strong> sin ventaja demostrada, sin operativa automática con dinero real y sin promesas de ganancias. No es asesoramiento financiero.</p>
+          </div>
+        </div>
+        <div class="viz" aria-hidden="true">
+          <code>LIQUIDEZ ──────
+      ╱ barrido
+     ╱ desplazamiento
+[FVG · retesteo]</code>
+          <div class="bar hot" style="width:64%"></div>
+          <div class="bar" style="width:40%"></div>
+        </div>
+      </article>
+
+      <article class="ag-card">
+        <div>
+          <p class="ag-num">02</p>
+          <h2>LINUS AI — agente local</h2>
+          <p class="desc">Agente de desarrollo que corre en un PC propio con modelos de lenguaje locales cuantizados: ayuda con código, automatización y tareas repetitivas sin enviar los datos a servicios externos.</p>
+          <div class="tags"><span class="tag">IA local</span><span class="tag">Agentes</span><span class="tag">Privacidad</span></div>
+          <div class="meta" style="margin-top:14px"><span class="estado">Prototipo en pruebas</span><span class="stack">Python · llama.cpp · modelos Qwen · Playwright</span></div>
+          <button class="detail-btn" aria-expanded="false">Detalle técnico</button>
+          <div class="detail" hidden>
+            <ul>
+              <li>Modelo principal elegido por estabilidad y precisión, no por velocidad bruta.</li>
+              <li>Versiones anteriores conservadas: cada cambio se prueba contra la base estable.</li>
+              <li>Capacidad de abrir webs y seguir pasos con Playwright bajo supervisión.</li>
+            </ul>
+            <p><strong>Límite honesto:</strong> un modelo local pequeño no iguala a los grandes en la nube; gana en privacidad y coste, pierde en capacidad.</p>
+          </div>
+        </div>
+        <div class="viz" aria-hidden="true">
+          <code>&gt; modelo local cargado
+&gt; contexto: proyecto
+&gt; tarea: revisar código
+&gt; datos: no salen del PC</code>
+          <div class="row"><span class="cell"></span><span class="cell"></span></div>
+        </div>
+      </article>
+
+      <article class="ag-card">
+        <div>
+          <p class="ag-num">03</p>
+          <h2>Asistentes web con prompts estructurados</h2>
+          <p class="desc">Automatización de tareas web guiada por prompt engineering: cada asistente tiene un prompt de sistema con objetivo, pasos permitidos, datos que puede usar y puntos de parada obligatorios ante inicios de sesión, CAPTCHA o decisiones sensibles.</p>
+          <div class="tags"><span class="tag">Prompt engineering</span><span class="tag">Automatización web</span><span class="tag">IA</span></div>
+          <div class="meta" style="margin-top:14px"><span class="estado">Prototipo de uso interno</span><span class="stack">Playwright · Python / Node.js · prompts versionados</span></div>
+          <button class="detail-btn" aria-expanded="false">Detalle técnico</button>
+          <div class="detail" hidden>
+            <ul>
+              <li>El prompt define el carril: qué puede rellenar, qué debe verificar en pantalla y cuándo parar.</li>
+              <li>Registro de cada paso para revisar qué hizo el asistente y por qué.</li>
+              <li>Verificación visual del resultado antes de dar una tarea por hecha.</li>
+            </ul>
+            <p><strong>Límite honesto:</strong> no salta verificaciones ni actúa sin supervisión en trámites sensibles; si algo no cuadra, se detiene y avisa.</p>
+          </div>
+        </div>
+        <div class="viz" aria-hidden="true">
+          <code>objetivo: {tarea}
+permitido: rellenar, verificar
+parar si: login · captcha
+resultado: captura + registro</code>
+          <div class="bar hot" style="width:76%"></div>
+          <div class="bar" style="width:48%"></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="ag-warn">
+      <h3>Cómo leer estos proyectos</h3>
+      <p>Son prototipos e investigación en curso, no productos terminados ni servicios a la venta. Cada uno indica su estado real y su límite principal, para que se pueda juzgar el trabajo sin exagerarlo.</p>
+    </div>
+
+    <footer class="ag-foot">
+      <span>Proyectos de IA, agentes y prompt engineering</span>
+      <code>linuslz.is-a.bot</code>
+    </footer>
   </div>
-</header>
-<main>
-  <section>
-    <h2>Así se ve el análisis</h2>
-    <div class="chart">
-      <div class="chart-head"><span><b>NAS100</b> · 15m · V5 Clean</span><span>Gráfico de ejemplo</span></div>
-      <svg viewBox="0 0 900 420" width="100%" height="auto" role="img" aria-label="Gráfico de ejemplo con velas en blanco y negro, zona de venta roja, zona de compra verde y panel de estado">
-        <defs>
-          <pattern id="grid" width="60" height="42" patternUnits="userSpaceOnUse">
-            <path d="M60 0H0V42" fill="none" stroke="#1f2937" stroke-width="0.6"/>
-          </pattern>
-        </defs>
-        <rect width="900" height="420" fill="#000"/>
-        <rect width="900" height="420" fill="url(#grid)"/>
-        <rect x="0" y="72" width="900" height="54" fill="#ef4444" opacity="0.16"/>
-        <rect x="0" y="292" width="900" height="54" fill="#22c55e" opacity="0.16"/>
-        <text x="14" y="64" fill="#f87171" font-size="15">Zona de venta</text>
-        <text x="14" y="368" fill="#4ade80" font-size="15">Zona de compra</text>
-        <g stroke-width="9">
-          <line x1="70" y1="300" x2="70" y2="248" stroke="#e5e7eb"/>
-          <line x1="130" y1="272" x2="130" y2="226" stroke="#e5e7eb"/>
-          <line x1="190" y1="252" x2="190" y2="214" stroke="#6b7280"/>
-          <line x1="250" y1="238" x2="250" y2="202" stroke="#e5e7eb"/>
-          <line x1="310" y1="230" x2="310" y2="198" stroke="#6b7280"/>
-          <line x1="370" y1="224" x2="370" y2="186" stroke="#e5e7eb"/>
-          <line x1="430" y1="206" x2="430" y2="168" stroke="#e5e7eb"/>
-          <line x1="490" y1="196" x2="490" y2="164" stroke="#6b7280"/>
-          <line x1="550" y1="204" x2="550" y2="170" stroke="#e5e7eb"/>
-          <line x1="610" y1="188" x2="610" y2="150" stroke="#e5e7eb"/>
-          <line x1="670" y1="176" x2="670" y2="140" stroke="#6b7280"/>
-          <line x1="730" y1="184" x2="730" y2="148" stroke="#e5e7eb"/>
-          <line x1="790" y1="168" x2="790" y2="132" stroke="#e5e7eb"/>
-        </g>
-        <g stroke="#9ca3af" stroke-width="1.6">
-          <line x1="70" y1="316" x2="70" y2="232"/><line x1="130" y1="286" x2="130" y2="210"/>
-          <line x1="190" y1="264" x2="190" y2="200"/><line x1="250" y1="250" x2="250" y2="190"/>
-          <line x1="310" y1="242" x2="310" y2="186"/><line x1="370" y1="236" x2="370" y2="172"/>
-          <line x1="430" y1="218" x2="430" y2="154"/><line x1="490" y1="208" x2="490" y2="150"/>
-          <line x1="550" y1="216" x2="550" y2="156"/><line x1="610" y1="200" x2="610" y2="136"/>
-          <line x1="670" y1="188" x2="670" y2="126"/><line x1="730" y1="196" x2="730" y2="134"/>
-          <line x1="790" y1="180" x2="790" y2="118"/>
-        </g>
-        <circle cx="610" cy="128" r="10" fill="#ef4444" opacity="0.55"/>
-        <circle cx="670" cy="118" r="10" fill="#ef4444" opacity="0.55"/>
-        <circle cx="730" cy="202" r="10" fill="#22c55e" opacity="0.55"/>
-        <circle cx="790" cy="186" r="10" fill="#22c55e" opacity="0.55"/>
-        <rect x="448" y="142" width="58" height="22" rx="4" fill="#dc2626"/>
-        <text x="459" y="157" fill="#fff" font-size="12" font-weight="700">SHORT</text>
-        <line x1="430" y1="168" x2="900" y2="168" stroke="#ef4444" stroke-dasharray="6 6"/>
-        <line x1="0" y1="140" x2="900" y2="140" stroke="#4ade80" stroke-dasharray="4 6" opacity="0.8"/>
-        <g>
-          <rect x="742" y="18" width="142" height="64" rx="6" fill="#0b1220" stroke="#1e293b"/>
-          <text x="754" y="40" fill="#94a3b8" font-size="12">Clean</text>
-          <text x="812" y="40" fill="#e5e7eb" font-size="12" font-weight="700">TRANSICIÓN</text>
-          <text x="754" y="60" fill="#94a3b8" font-size="12">Sesgo</text>
-          <text x="812" y="60" fill="#f87171" font-size="12" font-weight="700">BAJISTA</text>
-          <text x="754" y="76" fill="#94a3b8" font-size="10">Ejemplo, no en vivo</text>
-        </g>
-        <g stroke-width="3">
-          <line x1="90" y1="398" x2="90" y2="386" stroke="#22c55e"/><line x1="150" y1="398" x2="150" y2="390" stroke="#22c55e"/>
-          <line x1="210" y1="398" x2="210" y2="404" stroke="#ef4444"/><line x1="270" y1="398" x2="270" y2="388" stroke="#22c55e"/>
-          <line x1="330" y1="398" x2="330" y2="406" stroke="#ef4444"/><line x1="390" y1="398" x2="390" y2="384" stroke="#22c55e"/>
-          <line x1="450" y1="398" x2="450" y2="390" stroke="#22c55e"/><line x1="510" y1="398" x2="510" y2="408" stroke="#ef4444"/>
-          <line x1="570" y1="398" x2="570" y2="386" stroke="#22c55e"/><line x1="630" y1="398" x2="630" y2="404" stroke="#ef4444"/>
-          <line x1="690" y1="398" x2="690" y2="388" stroke="#22c55e"/><line x1="750" y1="398" x2="750" y2="406" stroke="#ef4444"/>
-        </g>
-      </svg>
-    </div>
-    <p class="caption">Gráfico de ejemplo con el estilo V5 Clean: velas en blanco y negro, zona de venta en rojo, zona de compra en verde, burbujas de presión y panel compacto. No es un análisis en vivo ni una señal.</p>
-  </section>
-
-  <section>
-    <h2>Qué vigila</h2>
-    <div class="grid">
-      <div class="card"><strong>Nasdaq</strong><span>Estructura, zonas y escenarios</span></div>
-      <div class="card"><strong>S&amp;P 500</strong><span>Estructura, zonas y escenarios</span></div>
-      <div class="card"><strong>Oro</strong><span>Estructura, zonas y escenarios</span></div>
-      <div class="card"><strong>BTC</strong><span>Estructura, zonas y escenarios</span></div>
-      <div class="card"><strong>ETH</strong><span>Estructura, zonas y escenarios</span></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Cómo funciona</h2>
-    <p>El motor corre en privado y procesa datos reales tick a tick. Si los datos se quedan obsoletos o se corta la conexión, las señales se suspenden en vez de inventar precios. Telegram es el canal de avisos: aproximación a una zona, reacción, confirmación, invalidación y próxima acción, sin repetir niveles sin contexto.</p>
-    <p class="note">Seguridad: esta página no contiene el token del bot, no se conecta públicamente al ordenador donde corre y no publica señales. El bot responde solo a chats autorizados por Linus.</p>
-  </section>
-
-  <section>
-    <h2>Acceso por invitación</h2>
-    <p>El bot no es público y esta página no enlaza directamente a él. Si quieres probarlo, contacta primero con Linus y cuéntale quién eres y para qué lo quieres. Si te aprueba, él mismo te dará acceso y autorizará tu chat.</p>
-    <p class="note">Solicitar acceso no garantiza entrar. No envíes contraseñas, códigos ni datos bancarios: Linus nunca te los pedirá para darte acceso.</p>
-    <div class="actions">
-      <a class="btn" href="mailto:hello@linus.dpdns.org?subject=Solicitud%20de%20acceso%20a%20Linus%20Quant%20AI">Contactar con Linus</a>
-      <a class="btn secondary" href="https://instagram.com/linuslzd">Instagram</a>
-    </div>
-  </section>
-
-  <section>
-    <h2>Estado del proyecto</h2>
-    <p>Proyecto experimental en evaluación. Sin ventaja estadística demostrada, sin operación con dinero real y sin asesoramiento financiero. El objetivo es observar, registrar resultados y comprobar con datos si alguna regla merece seguir viva.</p>
-    <div class="actions">
-      <a class="btn" href="mailto:hello@linus.dpdns.org?subject=Solicitud%20de%20acceso%20a%20Linus%20Quant%20AI">Solicitar acceso</a>
-      <a class="btn secondary" href="https://github.com/linuslz">GitHub</a>
-    </div>
-  </section>
-</main>
-<footer>Linus Quant AI · linuslz.is-a.bot · Hecho por Linus</footer>
+</section>
+<script>
+Array.prototype.forEach.call(document.querySelectorAll(".detail-btn"), function(btn){
+  btn.addEventListener("click", function(){
+    var detail = btn.nextElementSibling;
+    var open = detail.hidden;
+    detail.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "Ocultar detalle" : "Detalle técnico";
+  });
+});
+</script>
 </body>
 </html>
