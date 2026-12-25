@@ -1,50 +1,294 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Linus — DevKit, herramientas para desarrolladores</title>
-<meta name="description" content="DevKit, proyecto de Linus: suite gratuita de herramientas para desarrolladores en el navegador — JSON, JWT, regex, cron, hashes y más, sin enviar datos a ningún servidor.">
-<style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#050505;color:#e5e7eb;line-height:1.65}
-#matrix{position:fixed;inset:0;opacity:.14;pointer-events:none}header{position:relative;padding:64px 20px 28px;text-align:center}h1{font-size:2.8rem;margin:0}h1 span{color:#4ade80}
-main{position:relative;max-width:920px;margin:0 auto;padding:20px}section{background:rgba(13,20,32,.94);border:1px solid #1e293b;border-radius:16px;padding:26px;margin:22px 0}h2{color:#4ade80;margin:0 0 10px}a{color:#4ade80}
-textarea,input{width:100%;padding:11px;border-radius:9px;border:1px solid #374151;background:#020617;color:#e5e7eb;font-family:ui-monospace,monospace;margin:6px 0}
-button{padding:9px 16px;border-radius:999px;border:0;background:#22c55e;color:#052e16;font-weight:700;cursor:pointer;margin:6px 6px 0 0}pre{white-space:pre-wrap;word-break:break-all;background:#020617;padding:14px;border-radius:10px;font-size:.86rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:16px}footer{position:relative;text-align:center;color:#64748b;padding:32px}</style></head>
-<body><canvas id="matrix"></canvas><header><h1>Dev<span>Kit</span></h1><p>por Linus — herramientas para desarrolladores, privadas y gratuitas</p><p><a href="https://github.com/linuslz">GitHub</a> · <a href="mailto:hello@linus.dpdns.org">Email</a></p></header>
-<main>
-<section><h2>El proyecto</h2><p>DevKit es una suite de utilidades que todo desarrollador usa cada semana, reunidas en una sola página que funciona entera en tu navegador. Nada de lo que pegas aquí sale de tu dispositivo: no hay servidor, no hay cuentas y no hay anuncios. Está hecho con HTML, CSS y JavaScript vanilla, usando APIs nativas como Web Crypto.</p>
-<div class="grid"><div class="card"><strong>Privado por diseño</strong><p>Todo se calcula en local, ideal para tokens y datos sensibles.</p></div><div class="card"><strong>Sin dependencias</strong><p>Un solo archivo HTML, sin frameworks ni CDN.</p></div><div class="card"><strong>Rápido</strong><p>Resultados al instante, sin esperas de red.</p></div></div></section>
-<section><h2>JSON: formatear, validar y minimizar</h2><textarea id="jsonIn" rows="5" placeholder='{"proyecto":"DevKit","version":1}'></textarea><button id="jsonFmt" type="button">Formatear</button><button id="jsonMin" type="button">Minimizar</button><pre id="jsonOut"></pre></section>
-<section><h2>Decodificador JWT</h2><p>Pega un token JWT y lee su cabecera y su contenido, sin verificar la firma y sin enviarlo a ningún sitio.</p><textarea id="jwtIn" rows="3" placeholder="eyJhbGciOi..."></textarea><button id="jwtBtn" type="button">Decodificar JWT</button><pre id="jwtOut"></pre></section>
-<section><h2>Probador de expresiones regulares</h2><input id="rePat" placeholder="Patrón, ejemplo: \d+"><textarea id="reText" rows="3" placeholder="Texto donde buscar"></textarea><button id="reBtn" type="button">Buscar coincidencias</button><pre id="reOut"></pre></section>
-<section><h2>Hash SHA-256 y UUID</h2><textarea id="hashIn" rows="2" placeholder="Texto para hashear"></textarea><button id="hashBtn" type="button">Calcular SHA-256</button><button id="uuidBtn" type="button">Generar UUID</button><pre id="hashOut"></pre></section>
-<section><h2>Base64 y fechas Unix</h2><textarea id="b64In" rows="2" placeholder="Texto o Base64"></textarea><button id="encBtn" type="button">Codificar Base64</button><button id="decBtn" type="button">Decodificar Base64</button><pre id="b64Out"></pre>
-<input id="tsIn" placeholder="Timestamp Unix, ejemplo: 1765000000"><button id="tsBtn" type="button">Convertir fecha</button><pre id="tsOut"></pre></section>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Proyectos de desarrollo web e IA · linuslz.is-a.dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;background:#17181c;color:#f2f2f0;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 
-<section><h2>Explicador de cron</h2><p>Traduce una expresión cron de 5 campos a lenguaje humano.</p><input id="cronIn" placeholder="Ejemplo: 0 9 * * 1-5"><button id="cronBtn" type="button">Explicar cron</button><pre id="cronOut"></pre></section>
-<section><h2>Comparador de textos (diff)</h2><textarea id="diffA" rows="4" placeholder="Texto A"></textarea><textarea id="diffB" rows="4" placeholder="Texto B"></textarea><button id="diffBtn" type="button">Comparar línea a línea</button><pre id="diffOut"></pre></section>
-<section><h2>Vista previa Markdown</h2><textarea id="mdIn" rows="5" placeholder="# Título\nTexto con **negrita** y `código`"></textarea><button id="mdBtn" type="button">Renderizar</button><div id="mdOut" style="background:#020617;padding:16px;border-radius:10px"></div></section>
-<section><h2>URL: codificar y analizar parámetros</h2><textarea id="urlIn" rows="2" placeholder="https://ejemplo.com/buscar?q=hola mundo&amp;pagina=2"></textarea><button id="urlEnc" type="button">Codificar</button><button id="urlParse" type="button">Analizar parámetros</button><pre id="urlOut"></pre></section>
-<section><h2>Arquitectura y privacidad</h2><ul><li>Un solo archivo, sin dependencias ni peticiones de red: funciona incluso sin conexión una vez cargado.</li><li>Los tokens JWT se decodifican en local y nunca se envían a un servidor, que es justo lo que no debes hacer en webs desconocidas.</li><li>Próximo: formateador SQL, conversor YAML ↔ JSON y modo sin conexión instalable (PWA).</li></ul></section>
-<section><h2>Stack</h2><p>JavaScript · Web Crypto API · HTML · CSS · Git · GitHub Pages</p></section>
-</main><footer>© Linus — Proyecto personal, no comercial. Código en <a href="https://github.com/linuslz/linuslz.github.io">GitHub</a>.</footer>
+/* ---------- Barra de la demo ---------- */
+.demo-bar{position:sticky;top:0;z-index:50;background:rgba(20,21,25,.97);border-bottom:1px solid #33353d;padding:12px 16px 10px}
+.demo-bar-in{max-width:1180px;margin:0 auto}
+.demo-top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-bottom:10px}
+.demo-top strong{font-size:15px}
+.demo-top span{font-size:12.5px;color:#a7aab3;text-align:right}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tab{min-width:0;min-height:54px;border:1px solid #3a3d47;background:#22242b;color:#c9ccd4;border-radius:12px;padding:8px 10px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:1px}
+.tab b{font-size:14px;color:#fff}
+.tab small{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#9aa0ad;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab[aria-selected="true"]{background:#f2f2f0;border-color:#f2f2f0}
+.tab[aria-selected="true"] b{color:#17181c}
+.tab[aria-selected="true"] small{color:#5a5e68}
+.browser-bar{max-width:1180px;margin:14px auto 0;padding:0 16px}
+.browser-in{display:flex;align-items:center;gap:10px;background:#22242b;border:1px solid #33353d;border-bottom:0;border-radius:14px 14px 0 0;padding:10px 14px}
+.dots{display:flex;gap:6px;flex:none}
+.dots i{width:10px;height:10px;border-radius:50%;background:#4a4d58;display:block}
+.url{flex:1;min-width:0;background:#17181c;border-radius:8px;padding:7px 12px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#d7dae1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url em{font-style:normal;color:#7ee2a8}
+.frame{max-width:1180px;margin:0 auto;padding:0 16px}
+.site{border:1px solid #33353d;border-radius:0 0 14px 14px;overflow:hidden}
+.approval{max-width:1180px;margin:0 auto;padding:26px 16px 44px}
+.approval h2{font-size:18px;margin:0 0 6px}
+.approval p{color:#a7aab3;font-size:14px;line-height:1.55;margin:0 0 16px;max-width:680px}
+.approval ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.approval li{display:flex;gap:12px;align-items:baseline;background:#22242b;border:1px solid #33353d;border-radius:12px;padding:13px 15px;font-size:14px;line-height:1.55;color:#c9ccd4}
+.approval li b{color:#fff;flex:none}
+.approval code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#9aa0ad}
+@media(max-width:640px){
+  .demo-top span{display:none}
+  .tab{min-height:50px;padding:7px 8px}
+  .tab b{font-size:12.5px}
+  .tab small{font-size:9.5px;white-space:normal;word-break:break-all;line-height:1.25}
+  .frame,.browser-bar{padding:0 8px}
+  .approval li{flex-direction:column;gap:2px}
+}
+
+/* ---------- Piezas comunes de proyecto ---------- */
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid currentColor;opacity:.92}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.estado{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:999px}
+.stack{font-family:"IBM Plex Mono",monospace;font-size:11.5px;opacity:.75}
+.detail-btn{min-height:42px;border-radius:10px;padding:0 16px;font-weight:600;font-size:13.5px;background:transparent}
+.detail{margin-top:14px;padding-top:14px;font-size:14px;line-height:1.65}
+.detail ul{margin:0;padding-left:18px}
+.detail p{margin:10px 0 0}
+.viz{border-radius:12px;min-height:118px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
+.viz .bar{height:9px;border-radius:99px}
+.viz .row{display:flex;gap:8px;align-items:center}
+.viz .cell{flex:1;height:34px;border-radius:8px}
+.viz code{font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.viz .bubble{max-width:82%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.4}
+.viz .bubble.right{align-self:flex-end}
+
+/* ================= 1 · linuslz.is-a.dev ================= */
+.dev{background:#0a0e14;color:#dbe4f0}
+.dev .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+.dv-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #1b2432}
+.dv-logo{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:17px;color:#fff;text-decoration:none}
+.dv-logo span{color:#3ddc97}
+.dv-nav nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.dv-nav nav a{color:#8b98ab;text-decoration:none;font-size:13.5px;padding:9px 10px;border-radius:8px}
+.dv-nav nav a:hover{color:#fff;background:#121a26}
+.dv-hero{padding:56px 0 30px}
+.dv-domain{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#3ddc97;margin:0 0 16px}
+.dv-hero h1{font-size:clamp(33px,6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px;color:#fff;max-width:680px}
+.dv-hero h1 span{color:#3ddc97}
+.dv-hero p{color:#8b98ab;font-size:16.5px;line-height:1.65;max-width:600px;margin:0}
+.dv-count{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#5c6b82;margin:34px 0 14px}
+.dv-list{display:grid;gap:14px;padding-bottom:14px}
+.dv-card{display:grid;grid-template-columns:270px 1fr;gap:22px;background:#0f1622;border:1px solid #1b2432;border-radius:16px;padding:22px}
+.dv-card .viz{background:#0a0e14;border:1px solid #1b2432;color:#b9f4d8}
+.dv-card .viz .bar{background:#22304a}.dv-card .viz .bar.hot{background:#3ddc97}
+.dv-card .viz .cell{background:#16202f;border:1px solid #22304a}
+.dv-num{font-family:"IBM Plex Mono",monospace;color:#3ddc97;font-size:12.5px;margin:0 0 8px}
+.dv-card h2{margin:0 0 10px;font-size:23px;color:#fff;letter-spacing:-.01em}
+.dv-card .desc{color:#8b98ab;font-size:15px;line-height:1.65;margin:0 0 14px}
+.dv-card .tag{color:#3ddc97;border-color:#1f4d3a}
+.dv-card .estado{background:#0e2a1e;color:#3ddc97}
+.dv-card .detail-btn{border:1px solid #2c3d59;color:#dbe4f0;margin-top:16px}
+.dv-card .detail{border-top:1px solid #1b2432;color:#aebacd}
+.dv-foot{border-top:1px solid #1b2432;padding:24px 0 34px;margin-top:36px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#5c6b82;font-size:13px}
+.dv-foot code{font-family:"IBM Plex Mono",monospace}
+@media(max-width:760px){.dv-card{grid-template-columns:1fr}.dv-nav nav{display:none}}
+
+/* ================= 2 · linuslozada.is-a.bot ================= */
+.studio{background:#fbfbf9;color:#1c2430;font-family:"Libre Franklin",system-ui,sans-serif}
+.studio .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+.st-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid #e7e4dc}
+.st-logo{font-weight:700;font-size:16px;text-decoration:none}
+.st-logo span{color:#6d4bd8}
+.st-nav nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+.st-nav nav a{color:#5b6572;text-decoration:none;font-size:13.5px;font-weight:500;padding:9px 10px;border-radius:8px}
+.st-nav nav a:hover{color:#1c2430;background:#f1f0ec}
+.st-hero{padding:54px 0 34px}
+.st-domain{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#6d4bd8;margin:0 0 16px}
+.st-hero h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(36px,6.6vw,60px);line-height:1.06;letter-spacing:-.015em;margin:0 0 18px;max-width:720px}
+.st-hero h1 em{font-style:italic;color:#6d4bd8}
+.st-hero p{font-size:17px;line-height:1.65;color:#454f5c;max-width:600px;margin:0}
+.st-count{font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#8a919c;margin:36px 0 16px}
+.st-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start;padding-bottom:8px}
+.st-card{background:#fff;border:1px solid #e7e4dc;border-radius:18px;padding:20px}
+.st-card:nth-child(2){margin-top:34px}
+.st-card:nth-child(3){margin-top:68px}
+.st-card .viz{margin-bottom:18px}
+.st-card.c1 .viz{background:#efeaff;color:#3d2a7a}
+.st-card.c2 .viz{background:#e7f6ee;color:#14532d}
+.st-card.c3 .viz{background:#fff3e0;color:#7a4413}
+.st-card .viz .bar{background:rgba(28,36,48,.16)}.st-card .viz .bar.hot{background:#6d4bd8}
+.st-card.c2 .viz .bubble{background:#fff;border:1px solid #cfe8d8}
+.st-card.c2 .viz .bubble.right{background:#1faa59;color:#fff;border-color:#1faa59}
+.st-card .viz .cell{background:rgba(255,255,255,.75);border:1px solid rgba(28,36,48,.12)}
+.st-num{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:19px;color:#6d4bd8;margin:0 0 6px}
+.st-card h2{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+.st-card .desc{color:#454f5c;font-size:14.5px;line-height:1.65;margin:0 0 14px}
+.st-card .tag{color:#5b3fc4;border-color:#d9cffb}
+.st-card .estado{background:#efeaff;color:#5b3fc4}
+.st-card .detail-btn{border:1px solid #cfccc2;color:#1c2430;margin-top:16px}
+.st-card .detail{border-top:1px solid #e7e4dc;color:#454f5c}
+.st-foot{border-top:1px solid #e7e4dc;padding:24px 0 34px;margin-top:44px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#8a919c;font-size:13px}
+.st-foot code{font-family:"IBM Plex Mono",monospace}
+@media(max-width:860px){.st-grid{grid-template-columns:1fr}.st-card:nth-child(2),.st-card:nth-child(3){margin-top:0}.st-nav nav{display:none}}
+
+/* ================= 3 · linuslz.is-a.bot ================= */
+.agents{background:#101014;color:#e8e6e1;font-family:"Archivo",system-ui,sans-serif}
+.agents .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+.ag-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #23232b}
+.ag-logo{font-weight:800;font-size:16px;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.ag-logo span{color:#f0b429}
+.ag-nav nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.ag-nav nav a{color:#a9a6b0;text-decoration:none;font-size:13.5px;padding:9px 10px;border-radius:8px}
+.ag-nav nav a:hover{color:#fff;background:#1a1a21}
+.ag-hero{padding:56px 0 30px}
+.ag-domain{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#f0b429;margin:0 0 16px}
+.ag-hero h1{font-size:clamp(33px,6.4vw,58px);line-height:1.04;letter-spacing:-.025em;margin:0 0 18px;color:#fff;max-width:700px;font-weight:800}
+.ag-hero h1 span{color:#f0b429}
+.ag-hero p{color:#a9a6b0;font-size:16.5px;line-height:1.65;max-width:600px;margin:0}
+.ag-count{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#8f8c94;margin:36px 0 14px}
+.ag-list{display:grid;gap:14px}
+.ag-card{display:grid;grid-template-columns:1fr 300px;gap:24px;background:#14141a;border:1px solid #23232b;border-radius:16px;padding:24px}
+.ag-card .viz{background:#0d0d11;border:1px solid #23232b;color:#f5d98a;align-self:start}
+.ag-card .viz .bar{background:#2c2c37}.ag-card .viz .bar.hot{background:#f0b429}
+.ag-card .viz .cell{background:#1a1a21;border:1px solid #2c2c37}
+.ag-num{font-family:"IBM Plex Mono",monospace;color:#f0b429;font-size:12.5px;margin:0 0 8px}
+.ag-card h2{margin:0 0 10px;font-size:24px;color:#fff;letter-spacing:-.015em}
+.ag-card .desc{color:#a9a6b0;font-size:15px;line-height:1.65;margin:0 0 14px}
+.ag-card .tag{color:#f0b429;border-color:#4a3a12}
+.ag-card .estado{background:#1d1808;color:#f0b429}
+.ag-card .detail-btn{border:1px solid #2c2c37;color:#e8e6e1;margin-top:16px}
+.ag-card .detail{border-top:1px solid #23232b;color:#bdbab2}
+.ag-warn{border:1px solid #4a3a12;background:#1a1608;border-radius:16px;padding:20px 22px;margin:26px 0 0}
+.ag-warn h3{margin:0 0 7px;color:#f0b429;font-size:15px}
+.ag-warn p{margin:0;color:#cfc9b8;font-size:14px;line-height:1.65}
+.ag-foot{border-top:1px solid #23232b;padding:24px 0 34px;margin-top:40px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#6e6b76;font-size:13px}
+.ag-foot code{font-family:"IBM Plex Mono",monospace}
+@media(max-width:760px){.ag-card{grid-template-columns:1fr}.ag-nav nav{display:none}}
+</style>
+</head>
+<body>
+<section class="site dev" id="site-dev">
+  <div class="wrap">
+    <div class="dv-nav">
+      <a class="dv-logo" href="#" onclick="return false">proyectos<span>_dev</span></a>
+      <nav><a href="#dv-proyectos">Proyectos</a><a href="#dv-proyectos">Desarrollo web</a><a href="#dv-proyectos">IA</a><a href="#dv-proyectos">Prompts</a></nav>
+    </div>
+
+    <div class="dv-hero">
+      <p class="dv-domain">linuslz.is-a.dev</p>
+      <h1>Desarrollo web e IA, <span>en tres proyectos.</span></h1>
+      <p>Herramientas que corren en el navegador, prompts tratados como código y paneles de datos sin adornos. Cada proyecto dice qué hace, con qué está hecho y en qué estado está.</p>
+    </div>
+
+    <p class="dv-count" id="dv-proyectos">// TRES PROYECTOS</p>
+    <div class="dv-list">
+
+      <article class="dv-card">
+        <div class="viz" aria-hidden="true">
+          <code>{ "json": true,
+  "jwt": "eyJ…",
+  "hash": "sha-256" }</code>
+          <div class="bar hot" style="width:72%"></div>
+          <div class="bar" style="width:46%"></div>
+        </div>
+        <div>
+          <p class="dv-num">01</p>
+          <h2>DevKit</h2>
+          <p class="desc">Suite de herramientas de desarrollador que funciona entera en el navegador: formatear y validar JSON, decodificar JWT, probar regex, calcular hash SHA-256, generar UUID, Base64, explicar cron, comparar textos y previsualizar Markdown.</p>
+          <div class="tags"><span class="tag">Desarrollo web</span><span class="tag">Herramientas</span><span class="tag">100% local</span></div>
+          <div class="meta" style="margin-top:14px"><span class="estado">Demo funcional</span><span class="stack">HTML · CSS · JavaScript · Web Crypto API</span></div>
+          <button class="detail-btn" aria-expanded="false">Detalle técnico</button>
+          <div class="detail" >
+            <ul>
+              <li>Sin backend y sin cuentas: nada de lo que se pega en la herramienta sale del navegador.</li>
+              <li>Buscador de herramientas y un panel único de entrada/salida para todas.</li>
+              <li>Errores explicados en lenguaje claro, no solo el mensaje del parser.</li>
+            </ul>
+            <p><strong>Límite honesto:</strong> decodifica JWT pero no verifica firmas; es una utilidad, no una herramienta de seguridad.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="dv-card">
+        <div class="viz" aria-hidden="true">
+          <code>rol: analista
+objetivo: {tarea}
+restricciones: [...]
+salida: JSON</code>
+          <div class="row"><span class="cell"></span><span class="cell"></span><span class="cell"></span></div>
+        </div>
+        <div>
+          <p class="dv-num">02</p>
+          <h2>Biblioteca de prompts estructurados</h2>
+          <p class="desc">Sistema de prompt engineering donde cada prompt es una plantilla versionada: rol, objetivo, contexto, restricciones, formato de salida y ejemplos. Variables entre llaves para reutilizar la misma plantilla en tareas distintas sin reescribirla.</p>
+          <div class="tags"><span class="tag">Prompt engineering</span><span class="tag">IA</span><span class="tag">Plantillas</span></div>
+          <div class="meta" style="margin-top:14px"><span class="estado">En desarrollo</span><span class="stack">Markdown · JSON Schema · Git</span></div>
+          <button class="detail-btn" aria-expanded="false">Detalle técnico</button>
+          <div class="detail" hidden>
+            <ul>
+              <li>Prompts guardados como código: historial de cambios y revisión de cada versión.</li>
+              <li>Salida forzada a formatos comprobables (JSON, tablas, listas) para poder validar la respuesta.</li>
+              <li>Categorías por uso: análisis, redacción, código, extracción de datos y revisión crítica.</li>
+            </ul>
+            <p><strong>Límite honesto:</strong> una buena plantilla reduce errores, no los elimina; la salida siempre se revisa.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="dv-card">
+        <div class="viz" aria-hidden="true">
+          <div class="row"><span class="cell"></span><span class="cell"></span><span class="cell"></span></div>
+          <div class="bar hot" style="width:84%"></div>
+          <div class="bar" style="width:58%"></div>
+          <div class="bar" style="width:36%"></div>
+        </div>
+        <div>
+          <p class="dv-num">03</p>
+          <h2>Atlas — panel de operaciones y datos</h2>
+          <p class="desc">Panel web para ver de un vistazo indicadores, registros y estado de procesos: tarjetas de KPI, tablas filtrables y resúmenes que se generan a partir de los datos en vez de escribirse a mano.</p>
+          <div class="tags"><span class="tag">Desarrollo web</span><span class="tag">Datos</span><span class="tag">Automatización</span></div>
+          <div class="meta" style="margin-top:14px"><span class="estado">Prototipo publicado</span><span class="stack">HTML · CSS · JavaScript · GitHub Pages</span></div>
+          <button class="detail-btn" aria-expanded="false">Detalle técnico</button>
+          <div class="detail" hidden>
+            <ul>
+              <li>Vista única de indicadores con semáforos de estado y detalle al pulsar.</li>
+              <li>Resúmenes automáticos en texto a partir de las cifras, con prompts estructurados.</li>
+              <li>Pensado para operaciones: qué va bien, qué se desvía y qué necesita acción.</li>
+            </ul>
+            <p><strong>Límite honesto:</strong> prototipo con datos de ejemplo; conectar fuentes reales es la siguiente fase.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <footer class="dv-foot">
+      <span>Proyectos de desarrollo web, IA y prompt engineering</span>
+      <code>linuslz.is-a.dev</code>
+    </footer>
+  </div>
+</section>
 <script>
-const $=id=>document.getElementById(id);
-$('jsonFmt').onclick=()=>{try{$('jsonOut').textContent=JSON.stringify(JSON.parse($('jsonIn').value),null,2)}catch(e){$('jsonOut').textContent='JSON no válido: '+e.message}};
-$('jsonMin').onclick=()=>{try{$('jsonOut').textContent=JSON.stringify(JSON.parse($('jsonIn').value))}catch(e){$('jsonOut').textContent='JSON no válido: '+e.message}};
-$('jwtBtn').onclick=()=>{try{let p=$('jwtIn').value.trim().split('.');if(p.length<2)throw new Error('no parece un JWT');let dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));$('jwtOut').textContent='Cabecera:\n'+JSON.stringify(dec(p[0]),null,2)+'\n\nContenido:\n'+JSON.stringify(dec(p[1]),null,2)}catch(e){$('jwtOut').textContent='JWT no válido: '+e.message}};
-$('reBtn').onclick=()=>{try{let re=new RegExp($('rePat').value,'g'),m=[...$('reText').value.matchAll(re)];$('reOut').textContent=m.length?m.length+' coincidencia(s): '+m.map(x=>x[0]).join(', '):'Sin coincidencias'}catch(e){$('reOut').textContent='Regex no válida: '+e.message}};
-$('hashBtn').onclick=async()=>{let buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('hashIn').value));$('hashOut').textContent=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')};
-$('uuidBtn').onclick=()=>{$('hashOut').textContent=crypto.randomUUID()};
-$('encBtn').onclick=()=>{$('b64Out').textContent=btoa(unescape(encodeURIComponent($('b64In').value)))};
-$('decBtn').onclick=()=>{try{$('b64Out').textContent=decodeURIComponent(escape(atob($('b64In').value)))}catch(e){$('b64Out').textContent='Base64 no válido'}};
-$('tsBtn').onclick=()=>{let v=parseInt($('tsIn').value,10);$('tsOut').textContent=isNaN(v)?'Escribe un número':new Date(v*1000).toString()};
-const c=$('matrix'),x=c.getContext('2d');function rs(){c.width=innerWidth;c.height=innerHeight}rs();addEventListener('resize',rs);let drops=Array(80).fill(0);setInterval(()=>{x.fillStyle='rgba(5,5,5,.12)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#2e7d4f';x.font='16px monospace';drops.forEach((y,i)=>{x.fillText(Math.random()<.5?'0':'1',i*16,y*16);drops[i]=y*16>c.height&&Math.random()>.98?0:y+1})},90);
-
-$('cronBtn').onclick=()=>{let p=$('cronIn').value.trim().split(/\s+/);if(p.length!==5){$('cronOut').textContent='Escribe 5 campos: minuto hora día mes día-semana';return}
-let f=(v,n)=>v==='*'?'cada '+n:v.includes('/')?'cada '+v.split('/')[1]+' '+n+'s':v.includes('-')?n+'s '+v.replace('-',' a '):n+' '+v;
-$('cronOut').textContent='Se ejecuta: '+f(p[0],'minuto')+', '+f(p[1],'hora')+', '+f(p[2],'día del mes')+', '+f(p[3],'mes')+', '+f(p[4],'día de la semana')+'.'};
-$('diffBtn').onclick=()=>{let a=$('diffA').value.split('\n'),b=$('diffB').value.split('\n'),out=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i]===b[i])out.push('  '+(a[i]||''));else{if(a[i]!==undefined)out.push('- '+a[i]);if(b[i]!==undefined)out.push('+ '+b[i])}}$('diffOut').textContent=out.join('\n')||'Sin diferencias'};
-$('mdBtn').onclick=()=>{let esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');let html=esc($('mdIn').value).replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/^# (.*)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/^- (.*)$/gm,'<li>$1</li>').replace(/\n/g,'<br>');$('mdOut').innerHTML=html};
-$('urlEnc').onclick=()=>{$('urlOut').textContent=encodeURIComponent($('urlIn').value)};
-$('urlParse').onclick=()=>{try{let u=new URL($('urlIn').value);let o={protocolo:u.protocol,host:u.host,ruta:u.pathname,parametros:Object.fromEntries(u.searchParams)};$('urlOut').textContent=JSON.stringify(o,null,2)}catch(e){$('urlOut').textContent='URL no válida'}};
-
-</script></body></html>
+Array.prototype.forEach.call(document.querySelectorAll(".detail-btn"), function(btn){
+  btn.addEventListener("click", function(){
+    var detail = btn.nextElementSibling;
+    var open = detail.hidden;
+    detail.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "Ocultar detalle" : "Detalle técnico";
+  });
+});
+</script>
+</body>
+</html>
